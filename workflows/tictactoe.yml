@@ -1,0 +1,19 @@
+name: Tic-Tac-Toe Profile Game
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  tictactoe:
+    if: startsWith(github.event.issue.title, 'tictactoe|')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Play Move
+        uses: DoubleGremlin181/TicTacToe@main
+        with:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
